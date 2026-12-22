@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV | Bam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #24233a;
+      --muted: #77758b;
+      --accent: #7657d5;
+      --accent-soft: #eee9ff;
+      --line: #e9e6f1;
+      --paper: #ffffff;
+      --bg: #f2f0f8;
+      --card: #fdfcff;
+      --body-copy: #666477;
+    }
+    body.dark {
+      --ink: #f1effa;
+      --muted: #b4afc8;
+      --accent: #b49aff;
+      --accent-soft: #39304f;
+      --line: #454057;
+      --paper: #242235;
+      --bg: #171624;
+      --card: #2c293f;
+      --body-copy: #d0ccdf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 36px 18px;
+      background: var(--bg); color: var(--ink);
+      font-family: "Prompt", sans-serif;
+    }
+    .toolbar { max-width: 960px; margin: 0 auto 14px; display: flex; justify-content: flex-end; gap: 9px; }
+    .tool-btn {
+      border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px;
+      color: var(--ink); background: var(--paper); font: 500 13px "Prompt";
+      cursor: pointer; transition: .2s ease;
+    }
+    .tool-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px #30245c18; }
+    .print-btn {
+      border: 0; border-radius: 999px; padding: 11px 20px;
+      color: white; background: var(--accent); font: 500 14px "Prompt";
+      cursor: pointer; box-shadow: 0 7px 18px #7657d533;
+    }
+    .print-btn:hover { background: #6242c1; transform: translateY(-1px); }
+    .resume {
+      transition: background .25s ease, color .25s ease;
+      max-width: 960px; min-height: 680px; margin: auto; background: var(--paper);
+      display: grid; grid-template-columns: 310px 1fr;
+      border-radius: 22px; overflow: hidden; box-shadow: 0 18px 55px #30245c18;
+    }
+    aside {
+      background: #29263e; color: white; padding: 42px 30px;
+      position: relative;
+    }
+    aside::before {
+      content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%;
+      background: #7657d522; top: -115px; left: -100px;
+    }
+    .profile { position: relative; text-align: center; }
+    .photo {
+      width: 142px; height: 142px; margin: 0 auto 20px; border-radius: 50%;
+      border: 5px solid #ffffff2b; background: linear-gradient(145deg,#d8caff,#a88bea);
+      display: grid; place-items: center; overflow: hidden;
+      color: #34265e; font-size: 42px; font-weight: 600;
+    }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-size: 29px; line-height: 1.2; margin: 0 0 7px; font-weight: 600; }
+    .role { color: #c9baff; font-size: 14px; }
+    .side-section { margin-top: 36px; }
+    .side-title {
+      color: #c9baff; font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; margin: 0 0 15px;
+    }
+    .contact-item { font-size: 12px; color: #e7e3f4; margin: 11px 0; overflow-wrap: anywhere; }
+    .contact-item span { display: block; color: #aaa4c1; font-size: 10px; margin-bottom: 2px; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      font-size: 11px; color: #eeeaff; background: #ffffff17;
+      border: 1px solid #ffffff20; padding: 6px 10px; border-radius: 999px;
+    }
+    main { padding: 46px 48px 40px; }
+    .intro { color: var(--muted); font-size: 13px; line-height: 1.9; margin: 0 0 30px; }
+    .section { margin: 0 0 30px; }
+    .section-heading {
+      display: flex; align-items: center; gap: 12px; margin: 0 0 16px;
+      font-size: 17px; font-weight: 600;
+    }
+    .section-heading::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .entry { margin-bottom: 18px; }
+    .entry-top { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .entry h3 { font-size: 14px; font-weight: 600; margin: 0; }
+    .date { color: var(--accent); font-size: 11px; white-space: nowrap; }
+    .sub { color: var(--muted); font-size: 12px; margin: 3px 0 6px; }
+    .entry p, .entry li { color: var(--body-copy); font-size: 12px; line-height: 1.8; }
+    .entry p { margin: 5px 0 0; }
+    .entry ul { margin: 5px 0 0; padding-left: 18px; }
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .project {
+      border: 1px solid var(--line); border-radius: 13px; padding: 14px;
+      background: var(--card); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .project:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 24px #7657d51c; }
+    .project h3 { font-size: 13px; margin: 0 0 5px; }
+    .project p { margin: 0; font-size: 11px; line-height: 1.7; color: var(--muted); }
+    .project .mini-tags { color: var(--accent); font-size: 10px; margin-top: 9px; }
+    .fade-in { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    footer { color: #aaa7b8; font-size: 10px; text-align: right; margin-top: 28px; }
+    @media (max-width: 700px) {
+      body { padding: 12px; }
+      .resume { grid-template-columns: 1fr; border-radius: 16px; }
+      aside { padding: 32px 26px; }
+      .side-section { margin-top: 25px; }
+      main { padding: 32px 25px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .entry-top { align-items: flex-start; flex-direction: column; gap: 2px; }
+    }
+    @media print {
+      @page { size: A4; margin: 0; }
+      body { padding: 0; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .toolbar { display: none; }
+      body { --ink:#24233a; --muted:#77758b; --accent:#7657d5; --accent-soft:#eee9ff; --line:#e9e6f1; --paper:#fff; --bg:#fff; --card:#fdfcff; --body-copy:#666477; }
+      body.dark { --ink:#24233a; --muted:#77758b; --accent:#7657d5; --accent-soft:#eee9ff; --line:#e9e6f1; --paper:#fff; --bg:#fff; --card:#fdfcff; --body-copy:#666477; }
+      .fade-in { opacity: 1; transform: none; }
+      .resume { width: 210mm; min-height: 297mm; max-width: none; border-radius: 0; box-shadow: none; }
+      aside { padding: 34px 25px; }
+      main { padding: 38px 38px 30px; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button class="tool-btn" id="themeToggle" type="button" aria-label="Toggle dark mode">☾ Dark mode</button>
+    <button class="print-btn" onclick="window.print()">พิมพ์ / Save as PDF ↗</button>
+  </div>
+
+  <div class="resume">
+    <aside>
+      <div class="profile">
+        <div class="photo">
+          <!-- เปลี่ยน profile.jpg เป็นชื่อไฟล์รูปของตัวเอง แล้ววางไว้โฟลเดอร์เดียวกับไฟล์ HTML -->
+          <img src="profile.jpg" alt="Profile photo" onerror="this.remove(); this.parentElement.textContent='B';">
+        </div>
+        <h1>Tharika Paelee</h1>
+        <div class="role">Computer Science Student</div>
+      </div>
+
+      <section class="side-section">
+        <h2 class="side-title">Contact</h2>
+        <div class="contact-item"><span>EMAIL</span><a href="tpealee41@gmail.com">tpealee41@gmail.com</a></div>
+        <div class="contact-item"><span>PHONE</span><a href="063-010-8935">(+66) 063-010-8935</a></div>
+        <div class="contact-item"><span>GITHUB</span><a href="https://github.com/tpealee41-arch" target="_blank">github.com/tpealee41-arch</a></div>
+        <div class="contact-item"><span>LOCATION</span>Thailand</div>
+      </section>
+
+      <section class="side-section">
+        <h2 class="side-title">Technical Skills</h2>
+        <div class="tag-list">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">PHP</span>
+          <span class="tag">C++</span>
+          <span class="tag">Python</span>
+          <span class="tag">Database</span>
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Figma</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </section>
+
+      <section class="side-section">
+        <h2 class="side-title">Soft Skills</h2>
+        <div class="tag-list">
+          <span class="tag">Creative Thinking</span>
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Teamwork</span>
+          <span class="tag">Adaptability</span>
+        </div>
+      </section>
+    </aside>
+
+    <main>
+      <p class="intro">
+        นักศึกษาวิทยาการคอมพิวเตอร์ที่สนใจด้านการพัฒนาเว็บไซต์และการออกแบบ UI/UX
+        ชอบเรียนรู้เทคโนโลยีใหม่ ๆ และนำความคิดสร้างสรรค์มาพัฒนาระบบให้ใช้งานง่าย
+        และตอบโจทย์ผู้ใช้
+      </p>
+
+      <section class="section fade-in">
+        <h2 class="section-heading">Education</h2>
+        <div class="entry">
+          <div class="entry-top">
+            <h3>Rajamangala University of Technology Thanyaburi</h3>
+            <span class="date">2024 – Present</span>
+          </div>
+          <div class="sub">Bachelor's Degree · Computer Science</div>
+          <p>Faculty of Science and Technology · Year 3</p>
+        </div>
+      </section>
+
+      <section class="section fade-in">
+        <h2 class="section-heading">Projects</h2>
+        <div class="project-grid">
+          <article class="project">
+            <h3>SkillSwap</h3>
+            <p>แพลตฟอร์มแลกเปลี่ยนทักษะสำหรับนักศึกษา ใช้ระบบจับคู่ผู้ที่ต้องการเรียนรู้และผู้ที่สามารถสอนได้</p>
+            <div class="mini-tags">Full Stack · Database · Matching</div>
+          </article>
+          <article class="project">
+            <h3>FloodVision AI</h3>
+            <p>ระบบวิเคราะห์พื้นที่น้ำท่วมจากภาพด้วยเทคนิค Computer Vision และโมเดล U-Net</p>
+            <div class="mini-tags">Python · TensorFlow · U-Net</div>
+          </article>
+          <article class="project">
+            <h3>Dormitory Finder</h3>
+            <p>เว็บไซต์ค้นหาที่พักบริเวณมหาวิทยาลัย พร้อมข้อมูลที่พักและช่องทางติดต่อเจ้าของหอ</p>
+            <div class="mini-tags">Web Development · Database</div>
+          </article>
+          <article class="project">
+            <h3>Personal Profile Website</h3>
+            <p>เว็บไซต์แนะนำตัวและรวบรวมข้อมูลส่วนตัว ทักษะ และช่องทางการติดต่อ</p>
+            <div class="mini-tags">HTML · CSS · Responsive Design</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section fade-in">
+        <h2 class="section-heading">Interests</h2>
+        <div class="tag-list">
+          <span class="tag" style="background:var(--accent-soft);color:var(--accent);border:0">UI/UX Design</span>
+          <span class="tag" style="background:var(--accent-soft);color:var(--accent);border:0">Frontend Development</span>
+          <span class="tag" style="background:var(--accent-soft);color:var(--accent);border:0">Artificial Intelligence</span>
+        </div>
+      </section>
+      <footer>CURRICULUM VITAE · 2026</footer>
+    </main>
+  </div>
+  <script>
+    // Dark mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      themeToggle.textContent = isDark ? '☀ Light mode' : '☾ Dark mode';
+    });
+
+    // Soft reveal for the main CV sections
+    const sections = document.querySelectorAll('.fade-in');
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach(section => sectionObserver.observe(section));
+  </script>
+</body>
+</html>

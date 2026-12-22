@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where's my room | ค้นหาหอพักใกล้ มทร.ธัญบุรี</title>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#"><span class="brand-mark">⌂</span>Where's my room</span></a>
+    <nav class="navlinks"><a href="#dorms">ค้นหาหอพัก</a><a href="#how">วิธีใช้งาน</a><a href="#about">เกี่ยวกับเรา</a></nav>
+    <button class="nav-cta" onclick="document.querySelector('#dorms').scrollIntoView({behavior:'smooth'})">ค้นหาหอพัก</button>
+  </div>
+</header>
+<main>
+<section class="hero">
+ <div class="container hero-grid">
+  <div>
+   <span class="eyebrow">✦ ที่พักรอบ มทร.ธัญบุรี · คลองหก</span>
+   <h1>หาหอพักที่ใช่<br><em>ใกล้มหาวิทยาลัย</em></h1>
+   <p>รวมข้อมูลหอพักบริเวณมหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี ให้ค้นหา เปรียบเทียบ และติดต่อเจ้าของหอพักได้ง่ายขึ้นในที่เดียว</p>
+   <div class="hero-actions"><a class="btn btn-primary" href="#dorms">เริ่มค้นหาหอพัก <span>→</span></a><a class="btn btn-light" href="#how">ดูวิธีใช้งาน</a></div>
+  </div>
+  <div class="hero-art" aria-label="ภาพประกอบอาคารหอพัก"><div class="pin">📍</div><div class="building"><div class="roof"></div><div class="windows"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="door"></div></div><div class="floating">🏠 ค้นหาที่พักใกล้คุณได้ง่าย ๆ</div></div>
+ </div>
+</section>
+<div class="container search-wrap" id="dorms">
+ <div class="search-panel">
+  <div class="field"><label for="keyword">ค้นหาจากชื่อหอพักหรือบริเวณ</label><input id="keyword" type="search" placeholder="เช่น หอพักคลองหก..." oninput="filterDorms()"></div>
+  <div class="field"><label for="budget">งบประมาณต่อเดือน</label><select id="budget" onchange="filterDorms()"><option value="all">ทุกช่วงราคา</option><option value="4000">ไม่เกิน 4,000 บาท</option><option value="5000">ไม่เกิน 5,000 บาท</option><option value="6000">ไม่เกิน 6,000 บาท</option></select></div>
+  <div class="field"><label for="room">ประเภทห้อง</label><select id="room" onchange="filterDorms()"><option value="all">ทุกประเภท</option><option value="พัดลม">ห้องพัดลม</option><option value="แอร์">ห้องแอร์</option></select></div>
+  <button class="btn btn-primary search-btn" onclick="filterDorms()">⌕ ค้นหา</button>
+ </div>
+</div>
+<section class="section">
+ <div class="container">
+  <div class="section-head"><div><h2>หอพักแนะนำ</h2><p class="section-sub">ตัวอย่างรายการหอพักบริเวณคลองหก</p></div><span class="count" id="resultCount">พบ 6 รายการ</span></div>
+  <div class="cards" id="cards">
+   <article class="card" data-name="บ้านสวนเรสซิเดนซ์" data-area="คลองหก ใกล้มหาวิทยาลัย" data-price="3800" data-room="แอร์"><div class="photo"><span class="tag">ใกล้มหาวิทยาลัย</span></div><div class="card-body"><h3 class="card-title">บ้านสวนเรสซิเดนซ์</h3><div class="location">📍 คลองหก · ใกล้ มทร.ธัญบุรี</div><div class="card-meta"><div class="price">3,800 <small>บาท/เดือน</small></div><button class="detail-btn" onclick="openDorm(this)">ดูรายละเอียด</button></div></div></article>
+   <article class="card" data-name="เดอะพาร์ค เพลส" data-area="คลองหก" data-price="4500" data-room="แอร์"><div class="photo p2"><span class="tag">มีที่จอดรถ</span></div><div class="card-body"><h3 class="card-title">เดอะพาร์ค เพลส</h3><div class="location">📍 คลองหก · เดินทางสะดวก</div><div class="card-meta"><div class="price">4,500 <small>บาท/เดือน</small></div><button class="detail-btn" onclick="openDorm(this)">ดูรายละเอียด</button></div></div></article>
+   <article class="card" data-name="หอพักต้นตาล" data-area="คลองหก" data-price="3200" data-room="พัดลม"><div class="photo p3"><span class="tag">ราคาประหยัด</span></div><div class="card-body"><h3 class="card-title">หอพักต้นตาล</h3><div class="location">📍 คลองหก · ใกล้ร้านค้า</div><div class="card-meta"><div class="price">3,200 <small>บาท/เดือน</small></div><button class="detail-btn" onclick="openDorm(this)">ดูรายละเอียด</button></div></div></article>
+   <article class="card" data-name="ริเวอร์ไซด์ อพาร์ตเมนต์" data-area="คลองหก" data-price="5200" data-room="แอร์"><div class="photo p4"><span class="tag">ห้องกว้าง</span></div><div class="card-body"><h3 class="card-title">ริเวอร์ไซด์ อพาร์ตเมนต์</h3><div class="location">📍 คลองหก · บรรยากาศสงบ</div><div class="card-meta"><div class="price">5,200 <small>บาท/เดือน</small></div><button class="detail-btn" onclick="openDorm(this)">ดูรายละเอียด</button></div></div></article>
+   <article class="card" data-name="พลัม เรสซิเดนซ์" data-area="คลองหก" data-price="4900" data-room="แอร์"><div class="photo p5"><span class="tag">เฟอร์นิเจอร์ครบ</span></div><div class="card-body"><h3 class="card-title">พลัม เรสซิเดนซ์</h3><div class="location">📍 คลองหก · ใกล้แหล่งอาหาร</div><div class="card-meta"><div class="price">4,900 <small>บาท/เดือน</small></div><button class="detail-btn" onclick="openDorm(this)">ดูรายละเอียด</button></div></div></article>
+   <article class="card" data-name="กรีนวิว แมนชั่น" data-area="คลองหก" data-price="4000" data-room="พัดลม"><div class="photo p6"><span class="tag">บรรยากาศร่มรื่น</span></div><div class="card-body"><h3 class="card-title">กรีนวิว แมนชั่น</h3><div class="location">📍 คลองหก · เดินทางสะดวก</div><div class="card-meta"><div class="price">4,000 <small>บาท/เดือน</small></div><button class="detail-btn" onclick="openDorm(this)">ดูรายละเอียด</button></div></div></article>
+   <div class="empty" id="empty">ไม่พบหอพักที่ตรงกับเงื่อนไข ลองปรับคำค้นหาหรืองบประมาณอีกครั้งนะ</div>
+  </div>
+ </div>
+</section>
+<section class="section how" id="how"><div class="container"><div class="section-head"><div><h2>ค้นหาหอพักง่าย ๆ ใน 3 ขั้นตอน</h2><p class="section-sub">เลือกที่พักที่เหมาะกับความต้องการของคุณ</p></div></div><div class="steps"><div class="step"><div class="step-no">01</div><h3>ค้นหาและกรองข้อมูล</h3><p>ค้นหาจากชื่อหอพัก พร้อมเลือกช่วงราคาและประเภทห้องที่ต้องการ</p></div><div class="step"><div class="step-no">02</div><h3>ดูรายละเอียดหอพัก</h3><p>ตรวจสอบค่าเช่า ทำเล และข้อมูลเบื้องต้นก่อนตัดสินใจ</p></div><div class="step"><div class="step-no">03</div><h3>ติดต่อเจ้าของหอพัก</h3><p>ใช้ช่องทางติดต่อที่แสดงไว้ เพื่อสอบถามห้องว่างและรายละเอียดเพิ่มเติม</p></div></div></div></section>
+<section class="section" id="about"><div class="container"><div class="cta"><div><h2>เจอหอพักที่ถูกใจแล้วใช่ไหม?</h2><p>ติดต่อเจ้าของหอพักโดยตรงเพื่อสอบถามข้อมูลเพิ่มเติม</p></div><a href="#dorms" class="btn btn-primary">เลือกดูหอพัก <span>→</span></a></div></div></section>
+</main>
+<footer><div class="container foot"><a class="brand" href="#"><span class="brand-mark">⌂</span>Where's my room</span></a><small>Mini Project · ระบบค้นหาและแนะนำหอพักบริเวณ มทร.ธัญบุรี</small></div></footer>
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()" aria-label="ปิด">×</button><span class="eyebrow">รายละเอียดหอพัก</span><h2 id="modalTitle">ชื่อหอพัก</h2><p id="modalArea">📍 คลองหก</p><div class="modal-price" id="modalPrice"></div><p>ข้อมูลในหน้านี้เป็นข้อมูลตัวอย่างสำหรับต้นแบบเว็บไซต์ กรุณาตรวจสอบรายละเอียดและห้องว่างกับเจ้าของหอพักก่อนตัดสินใจ</p><a class="contact" href="tel:0000000000">☎ เบอร์โทรศัพท์: รอเพิ่มข้อมูลจริง</a><a class="contact" href="#" onclick="return false">💬 Facebook / LINE: รอเพิ่มข้อมูลจริง</a><p class="note">* รายการหอพัก ราคา และช่องทางติดต่อเป็นข้อมูลสมมติ ไม่ใช่ประกาศห้องพักจริง</p></div></div>
+<script src="js/script.js"></script>
+</body>
+</html>
